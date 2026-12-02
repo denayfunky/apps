@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Guest Management</title>
+<title>Guest Management Daniswara 1st & Mahendra 8th Birthday</title>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 :root{
@@ -15,10 +15,10 @@
   --souv-bd:#60a5fa;
   --souv-fg:#1e3a8a;
   --souv-pill-bg:#dbeafe;
-  --school-bg:#fef3c7;
-  --school-bd:#f59e0b;
-  --school-fg:#92400e;
-  --school-pill-bg:#fde68a;
+  --hampers-bg:#fef3c7;
+  --hampers-bd:#f59e0b;
+  --hampers-fg:#92400e;
+  --hampers-pill-bg:#fde68a;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#172033;font-family:Arial,sans-serif}
@@ -27,6 +27,105 @@ header h1{font-size:19px;margin:0 0 5px}
 header p{font-size:12px;margin:0;opacity:.85}
 main{max-width:560px;margin:16px auto;padding:0 12px 28px}
 .card{background:white;border-radius:14px;padding:16px;margin-bottom:13px;box-shadow:0 2px 10px #13294b12}
+
+/* Widget Live diatas Mode Transaksi */
+.live-widget-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:10px;
+}
+.live-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:#ecfdf5;
+  color:#15803d;
+  border:1px solid #86efac;
+  font-size:11px;
+  font-weight:bold;
+  padding:4px 9px;
+  border-radius:99px;
+}
+.live-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#16a34a;
+  display:inline-block;
+}
+.live-meta-right{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:11px;
+  color:#64748b;
+}
+.btn-refresh-mini{
+  width:auto;
+  margin:0;
+  padding:5px 9px;
+  font-size:11px;
+  border-radius:7px;
+  background:#e8eef6;
+  color:var(--navy);
+}
+.live-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.live-stat-card{
+  border-radius:11px;
+  padding:11px 12px;
+  border:1.5px solid #cbd5e1;
+  background:#f8fafc;
+}
+.live-stat-card.guest-card{
+  background:#f0fdf4;
+  border-color:#86efac;
+}
+.live-stat-card.redemption-card{
+  background:#eff6ff;
+  border-color:#93c5fd;
+}
+.live-stat-title{
+  font-size:11px;
+  font-weight:bold;
+  text-transform:uppercase;
+  letter-spacing:.3px;
+  margin-bottom:4px;
+}
+.guest-card .live-stat-title{color:#15803d}
+.redemption-card .live-stat-title{color:#1e3a8a}
+.live-stat-main{
+  font-size:20px;
+  font-weight:bold;
+  color:#0f172a;
+  line-height:1.2;
+}
+.live-stat-sub{
+  font-size:11px;
+  font-weight:bold;
+  margin-top:3px;
+}
+.guest-card .live-stat-sub{color:#166534}
+.redemption-card .live-stat-sub{color:#1d4ed8}
+.live-breakdown{
+  margin-top:8px;
+  padding-top:7px;
+  border-top:1px dashed rgba(15,23,42,.15);
+  font-size:11px;
+  line-height:1.45;
+  color:#1e293b;
+}
+.live-breakdown-row{
+  display:flex;
+  justify-content:space-between;
+  gap:4px;
+}
+
 label{display:block;font-size:13px;font-weight:bold;margin:10px 0 6px}
 input[type="text"],input[type="number"],input:not([type]),select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:white}
 button{border:0;background:var(--navy);color:white;padding:14px 16px;border-radius:10px;font-size:15px;font-weight:bold;width:100%;margin-top:12px;cursor:pointer}
@@ -149,7 +248,7 @@ button.secondary{background:#e8eef6;color:var(--navy)}
   color:#713f12;
 }
 
-/* Grid bawah Nomor Meja: 3 grid (Dewasa, Anak, Suster) + 2 grid (Souvenir, Souvenir Teman Sekolah) */
+/* Grid bawah Nomor Meja: 3 grid (Dewasa, Anak, Suster) + 2 grid (Souvenir, Hampers) */
 .undangan-highlight{
   background:#ecfdf5;
   border:1.5px solid #16a34a;
@@ -207,18 +306,18 @@ button.secondary{background:#e8eef6;color:var(--navy)}
 .sbox-reg .gbox-lbl{color:var(--souv-fg)}
 .sbox-reg .gbox-val{color:#1e3a8a}
 
-.sbox-sch{
-  background:var(--school-bg);
-  border:1.5px solid var(--school-bd);
+.sbox-hampers{
+  background:var(--hampers-bg);
+  border:1.5px solid var(--hampers-bd);
   border-radius:8px;
   padding:8px 10px;
   text-align:center;
-  color:var(--school-fg);
+  color:var(--hampers-fg);
 }
-.sbox-sch .gbox-lbl{color:var(--school-fg)}
-.sbox-sch .gbox-val{color:#78350f}
+.sbox-hampers .gbox-lbl{color:var(--hampers-fg)}
+.sbox-hampers .gbox-val{color:#78350f}
 
-/* Warna pembeda Souvenir vs Souvenir Teman Sekolah */
+/* Warna pembeda Souvenir vs Hampers */
 .souvenir-split{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -249,48 +348,80 @@ button.secondary{background:#e8eef6;color:var(--navy)}
   color:#1e3a8a;
 }
 
-.souv-card-school{
-  background:var(--school-bg);
-  border:2px solid var(--school-bd);
+.souv-card-hampers{
+  background:var(--hampers-bg);
+  border:2px solid var(--hampers-bd);
   border-radius:10px;
   padding:10px;
-  color:var(--school-fg);
+  color:var(--hampers-fg);
 }
-.souv-card-school .souv-tag{
+.souv-card-hampers .souv-tag{
   display:inline-block;
-  background:var(--school-pill-bg);
-  border:1px solid var(--school-bd);
-  color:var(--school-fg);
+  background:var(--hampers-pill-bg);
+  border:1px solid var(--hampers-bd);
+  color:var(--hampers-fg);
   font-size:11px;
   font-weight:bold;
   padding:2px 7px;
   border-radius:99px;
   margin-bottom:4px;
 }
-.souv-card-school .souv-qty{
+.souv-card-hampers .souv-qty{
   font-size:18px;
   font-weight:bold;
   color:#78350f;
 }
 
 .field-lbl-souv{color:var(--souv-fg) !important}
-.field-lbl-school{color:var(--school-fg) !important}
+.field-lbl-hampers{color:var(--hampers-fg) !important}
 .input-souv{border-color:var(--souv-bd) !important;background:var(--souv-bg) !important;color:var(--souv-fg) !important;font-weight:bold}
-.input-school{border-color:var(--school-bd) !important;background:var(--school-bg) !important;color:var(--school-fg) !important;font-weight:bold}
+.input-hampers{border-color:var(--hampers-bd) !important;background:var(--hampers-bg) !important;color:var(--hampers-fg) !important;font-weight:bold}
 </style>
 </head>
 <body>
 <header>
 <h1>Grace and Irene</h1>
-<p>Birthday Louis • Marqen Hotel 28 November 2026</p>
+<p>Guest Management Daniswara 1st & Mahendra 8th Birthday</p>
 </header>
 <main>
+<section class="card" id="liveStatsWidget">
+  <div class="live-widget-head">
+    <span class="live-badge"><span class="live-dot"></span>LIVE MONITORING</span>
+    <div class="live-meta-right">
+      <span id="statsUpdatedAt">Memuat…</span>
+      <button type="button" class="btn-refresh-mini" onclick="refreshLiveStats(true)">↻ Sync</button>
+    </div>
+  </div>
+  <div class="live-grid">
+    <div class="live-stat-card guest-card">
+      <div class="live-stat-title">Qty Guest Check-in vs Database</div>
+      <div class="live-stat-main" id="wGuestMain">0 / 0</div>
+      <div class="live-stat-sub" id="wGuestPct">0% Hadir</div>
+      <div class="live-breakdown">
+        <div class="live-breakdown-row"><span>Dewasa</span><b id="wAdultSub">0 / 0</b></div>
+        <div class="live-breakdown-row"><span>Anak</span><b id="wChildSub">0 / 0</b></div>
+        <div class="live-breakdown-row"><span>Suster</span><b id="wNannySub">0 / 0</b></div>
+      </div>
+    </div>
+    <div class="live-stat-card redemption-card">
+      <div class="live-stat-title">Souvenir &amp; Hampers vs Database</div>
+      <div class="live-stat-main" id="wRedeemMain">0 / 0</div>
+      <div class="live-stat-sub" id="wRedeemPct">0% Ditukar</div>
+      <div class="live-breakdown">
+        <div class="live-breakdown-row"><span>Souvenir</span><b id="wSouvSub">0 / 0</b></div>
+        <div class="live-breakdown-row"><span>Hampers</span><b id="wHampersSub">0 / 0</b></div>
+        <div class="live-breakdown-row"><span>Transaksi</span><b id="wTrxSub">0 kali</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="card">
 <span class="mode" id="modeLabel">CHECK-IN TAMU</span>
 <label>Mode transaksi</label>
 <select id="mode" onchange="changeMode()">
 <option value="checkin">Check-in tamu</option>
-<option value="souvenir">Penukaran souvenir</option>
+<option value="souvenir">Penukaran souvenir &amp; hampers</option>
 </select>
 <label>Nama petugas</label>
 <input id="operator" placeholder="Contoh: Resepsionis 1" autocomplete="name">
@@ -324,11 +455,12 @@ button.secondary{background:#e8eef6;color:var(--navy)}
 
 <script>
 // Ganti dengan URL Web App deployment Google Apps Script Anda (berakhiran /exec)
-const API_URL = 'https://script.google.com/macros/s/AKfycbyo0iCqvaG5-sSa_SuF_tRdKVK1M4WlZujG-VNs9uizXnDuYw9DqsZzGzScQTI74nVt2A/exec';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzvv62gMG-PfsgH3LpzV0G0WcV31sN7egFN73b6PTDpdPPs2K08_hRf80bm9NvDlAQr/exec';
 
 const STORAGE_KEYS = {
  checkin: 'gni_checked_in_ids_v1',
- souvenir: 'gni_redeemed_ids_v1'
+ souvenir: 'gni_redeemed_ids_v1',
+ stats: 'gni_live_stats_v1'
 };
 
 function loadSessionSet(storageKey){
@@ -371,6 +503,86 @@ function toNonNegNumber(val, fallback = 0){
  const n = parseInt(String(val ?? '').replace(/[^\d-]/g, ''), 10);
  if(isNaN(n) || n < 0) return fallback;
  return n;
+}
+
+function formatNum(n){
+ return toNonNegNumber(n, 0).toLocaleString('id-ID');
+}
+
+function formatPct(num, den){
+ const d = toNonNegNumber(den, 0);
+ if(d <= 0) return '0%';
+ return ((toNonNegNumber(num, 0) / d) * 100).toFixed(1).replace(/\.0$/, '') + '%';
+}
+
+function renderLiveStatsWidget(stats){
+ if(!stats || typeof stats !== 'object') return;
+ try{
+  if(window.sessionStorage){
+   window.sessionStorage.setItem(STORAGE_KEYS.stats, JSON.stringify(stats));
+  }
+ }catch(e){}
+
+ const g = stats.guest || {};
+ const r = stats.redemption || {};
+ const ad = g.adults || {};
+ const ch = g.children || {};
+ const na = g.nannies || {};
+
+ const gIn = toNonNegNumber(g.checkin, 0);
+ const gDb = toNonNegNumber(g.database, 0);
+ const rIn = toNonNegNumber(r.totalRedeemed, 0);
+ const rDb = toNonNegNumber(r.totalDatabase, 0);
+ const sIn = toNonNegNumber(r.souvenirRedeemed, 0);
+ const sDb = toNonNegNumber(r.souvenirDatabase, 0);
+ const hIn = toNonNegNumber(r.hampersRedeemed, 0);
+ const hDb = toNonNegNumber(r.hampersDatabase, 0);
+ const trx = toNonNegNumber(r.transactions, 0);
+
+ document.getElementById('wGuestMain').textContent = formatNum(gIn) + ' / ' + formatNum(gDb);
+ document.getElementById('wGuestPct').textContent = formatPct(gIn, gDb) + ' Hadir';
+ document.getElementById('wAdultSub').textContent = formatNum(ad.checkin) + ' / ' + formatNum(ad.database);
+ document.getElementById('wChildSub').textContent = formatNum(ch.checkin) + ' / ' + formatNum(ch.database);
+ document.getElementById('wNannySub').textContent = formatNum(na.checkin) + ' / ' + formatNum(na.database);
+
+ document.getElementById('wRedeemMain').textContent = formatNum(rIn) + ' / ' + formatNum(rDb);
+ document.getElementById('wRedeemPct').textContent = formatPct(rIn, rDb) + ' Ditukar';
+ document.getElementById('wSouvSub').textContent = formatNum(sIn) + ' / ' + formatNum(sDb);
+ document.getElementById('wHampersSub').textContent = formatNum(hIn) + ' / ' + formatNum(hDb);
+ document.getElementById('wTrxSub').textContent = formatNum(trx) + ' kali';
+
+ if(stats.updatedAt){
+  document.getElementById('statsUpdatedAt').textContent = 'Update ' + stats.updatedAt;
+ }
+}
+
+function loadCachedStatsWidget(){
+ try{
+  const raw = window.sessionStorage ? window.sessionStorage.getItem(STORAGE_KEYS.stats) : null;
+  if(raw){
+   renderLiveStatsWidget(JSON.parse(raw));
+  }
+ }catch(e){}
+}
+
+function refreshLiveStats(showFeedback = false){
+ if(!isValidApiUrl(API_URL)) return Promise.resolve(null);
+ const updEl = document.getElementById('statsUpdatedAt');
+ if(showFeedback && updEl) updEl.textContent = 'Sync…';
+
+ return callAppsScript({ action: 'stats' }).then(res => {
+  if(res && res.stats){
+   renderLiveStatsWidget(res.stats);
+  } else if(updEl){
+   updEl.textContent = 'Siap';
+  }
+  return res;
+ }).catch(() => {
+  if(updEl && updEl.textContent === 'Sync…'){
+   updEl.textContent = 'Offline';
+  }
+  return null;
+ });
 }
 
 function bindNumberSanitizers(){
@@ -449,7 +661,7 @@ function getLockWarningHtml(){
 
 function changeMode(){
  if(pendingConfirmRequired){
-  const activeMode = document.getElementById('modeLabel').textContent.includes('SOUVENIR') ? 'souvenir' : 'checkin';
+  const activeMode = document.getElementById('modeLabel').textContent.includes('HAMPERS') ? 'souvenir' : 'checkin';
   document.getElementById('mode').value = activeMode;
   const btnLabel = activeMode === 'souvenir' ? 'Simpan Konfirmasi Penukaran' : 'Simpan Konfirmasi Kehadiran';
   showResult(
@@ -460,7 +672,7 @@ function changeMode(){
   return;
  }
  document.getElementById('modeLabel').textContent =
-  currentMode() === 'souvenir' ? 'PENUKARAN SOUVENIR' : 'CHECK-IN TAMU';
+  currentMode() === 'souvenir' ? 'PENUKARAN SOUVENIR & HAMPERS' : 'CHECK-IN TAMU';
  showResult('', '', '');
 }
 
@@ -710,11 +922,11 @@ function processCode(rawCode, overrideData = null){
   pauseScannerSafe();
   showResult(
    'bad',
-   'DIBLOKIR • SOUVENIR SUDAH DITUKAR',
+   'DIBLOKIR • SOUVENIR & HAMPERS SUDAH DITUKAR',
    '<div class="dup-block-banner">' +
-     '<div class="dup-block-title">⛔ Scan Penukaran Souvenir Ditolak (Duplikat)</div>' +
+     '<div class="dup-block-title">⛔ Scan Penukaran Ditolak (Duplikat)</div>' +
      '<div class="dup-meta"><b>ID_QR:</b> ' + esc(code) + '</div>' +
-     '<div class="dup-meta">Souvenir untuk ID QR ini sudah ditukar sebelumnya.</div>' +
+     '<div class="dup-meta">Souvenir / Hampers untuk ID QR ini sudah ditukar sebelumnya.</div>' +
    '</div>' +
    '<button id="btnNextGuest" onclick="resumeScanner()" style="background:var(--red); margin-top:14px;">🔄 Scan Tamu Berikutnya</button>'
   );
@@ -743,7 +955,7 @@ function processCode(rawCode, overrideData = null){
   if(overrideData.children !== undefined) payload.children = String(toNonNegNumber(overrideData.children, 0));
   if(overrideData.nannies !== undefined) payload.nannies = String(toNonNegNumber(overrideData.nannies, 0));
   if(overrideData.qtySouvenir !== undefined) payload.qtySouvenir = String(toNonNegNumber(overrideData.qtySouvenir, 0));
-  if(overrideData.qtySouvenirSchool !== undefined) payload.qtySouvenirSchool = String(toNonNegNumber(overrideData.qtySouvenirSchool, 0));
+  if(overrideData.qtyHampers !== undefined) payload.qtyHampers = String(toNonNegNumber(overrideData.qtyHampers, 0));
   if(overrideData.penukar !== undefined) payload.penukar = overrideData.penukar;
   if(overrideData.angpao !== undefined && modeNow === 'checkin') payload.angpao = String(toNonNegNumber(overrideData.angpao, 0));
   if(overrideData.hadiah !== undefined && modeNow === 'checkin') payload.hadiah = String(toNonNegNumber(overrideData.hadiah, 0));
@@ -751,6 +963,10 @@ function processCode(rawCode, overrideData = null){
  }
 
  callAppsScript(payload).then(res => {
+  if(res && res.stats){
+   renderLiveStatsWidget(res.stats);
+  }
+
   const g = res.guest || {};
   let d = '';
 
@@ -804,7 +1020,7 @@ function processCode(rawCode, overrideData = null){
   const hadiahVal = toNonNegNumber(g.hadiah, 0);
   const catatanVal = String(g.catatanGift ?? '').trim();
   const souvVal = toNonNegNumber(g.qtySouvenir, 0);
-  const souvSchoolVal = toNonNegNumber(g.qtySouvenirSchool, 0);
+  const hampersVal = toNonNegNumber(g.qtyHampers ?? g.qtySouvenirSchool, 0);
   const rawTable = getGuestTableNo(g);
   const tableDisplay = rawTable !== '' ? rawTable : '-';
 
@@ -865,7 +1081,7 @@ function processCode(rawCode, overrideData = null){
       </div>
 
       <div class="undangan-highlight">
-        <div class="uh-title">Rincian Tamu &amp; Souvenir</div>
+        <div class="uh-title">Rincian Tamu, Souvenir &amp; Hampers</div>
         <div class="guest-3-grid">
           <div class="gbox-item">
             <span class="gbox-lbl">Dewasa</span>
@@ -885,9 +1101,9 @@ function processCode(rawCode, overrideData = null){
             <span class="gbox-lbl">Souvenir</span>
             <span class="gbox-val">${esc(souvVal)}</span>
           </div>
-          <div class="sbox-sch">
-            <span class="gbox-lbl">Souvenir Teman Sekolah</span>
-            <span class="gbox-val">${esc(souvSchoolVal)}</span>
+          <div class="sbox-hampers">
+            <span class="gbox-lbl">Hampers</span>
+            <span class="gbox-val">${esc(hampersVal)}</span>
           </div>
         </div>
       </div>
@@ -922,13 +1138,13 @@ function processCode(rawCode, overrideData = null){
   } else if(isAlreadyRedeemed){
    d += `
     <div class="dup-block-banner">
-      <div class="dup-block-title">⛔ DIBLOKIR: SOUVENIR SUDAH DITUKAR SEBELUMNYA</div>
+      <div class="dup-block-title">⛔ DIBLOKIR: SOUVENIR &amp; HAMPERS SUDAH DITUKAR SEBELUMNYA</div>
       <div class="dup-meta"><b>ID_QR:</b> ${esc(idQrDisplay)}</div>
       ${g.name ? `<div class="dup-meta"><b>Nama Tamu:</b> ${esc(g.name)}</div>` : ''}
       ${g.category ? `<div class="dup-meta"><b>Kategori:</b> ${esc(g.category)}</div>` : ''}
       <div class="dup-meta"><b>Nomor Meja:</b> ${esc(tableDisplay)}</div>
       ${g.souvenirTime ? `<div class="dup-meta"><b>Waktu Penukaran Awal:</b> ${esc(String(g.souvenirTime))}</div>` : ''}
-      ${g.souvenirOperator ? `<div class="dup-meta"><b>Petugas Souvenir Awal:</b> ${esc(String(g.souvenirOperator))}</div>` : ''}
+      ${g.souvenirOperator ? `<div class="dup-meta"><b>Petugas Awal:</b> ${esc(String(g.souvenirOperator))}</div>` : ''}
     </div>
    `;
   } else {
@@ -942,16 +1158,16 @@ function processCode(rawCode, overrideData = null){
   if(g.name && modeNow === 'souvenir' && (effectiveOk || isUpdate)){
    d += `
     <div class="summary-pill">
-      <b>Penukaran Souvenir</b> a.n. <b>${esc(g.name)}</b>${g.invitationNumber ? ' • No. Undangan: ' + esc(g.invitationNumber) : ''} • No. Meja: <b>${esc(tableDisplay)}</b>
+      <b>Penukaran Souvenir &amp; Hampers</b> a.n. <b>${esc(g.name)}</b>${g.invitationNumber ? ' • No. Undangan: ' + esc(g.invitationNumber) : ''} • No. Meja: <b>${esc(tableDisplay)}</b>
     </div>
     <div class="souvenir-split">
       <div class="souv-card-regular">
         <span class="souv-tag">Souvenir</span>
         <div class="souv-qty">${esc(souvVal)} pcs</div>
       </div>
-      <div class="souv-card-school">
-        <span class="souv-tag">Souvenir Teman Sekolah</span>
-        <div class="souv-qty">${esc(souvSchoolVal)} pcs</div>
+      <div class="souv-card-hampers">
+        <span class="souv-tag">Hampers</span>
+        <div class="souv-qty">${esc(hampersVal)} pcs</div>
       </div>
     </div>
    `;
@@ -960,7 +1176,7 @@ function processCode(rawCode, overrideData = null){
     d += `
      <label class="check-row" for="chkSouvSesuai">
        <input type="checkbox" id="chkSouvSesuai" checked onchange="toggleSouvenirForm()">
-       <span>Pengambilan souvenir sesuai (Nama penukar &amp; jumlah sesuai undangan)</span>
+       <span>Pengambilan sesuai (Nama penukar &amp; jumlah Souvenir / Hampers sesuai undangan)</span>
      </label>
      <div id="souvActualForm" class="actual-box" style="display:none;">
        <b>Input Detail Penukaran Aktual (Tidak Sesuai / Diwakilkan):</b>
@@ -968,12 +1184,12 @@ function processCode(rawCode, overrideData = null){
        <input type="text" id="actPenukar" value="${esc(g.name)}" placeholder="Nama pengambil">
        <div class="row">
          <div><label class="field-lbl-souv">Qty Souvenir</label><input type="number" class="input-souv" id="actSouvQty" min="0" step="1" value="${esc(souvVal)}"></div>
-         <div><label class="field-lbl-school">Qty Souvenir Teman Sekolah</label><input type="number" class="input-school" id="actSouvSchoolQty" min="0" step="1" value="${esc(souvSchoolVal)}"></div>
+         <div><label class="field-lbl-hampers">Qty Hampers</label><input type="number" class="input-hampers" id="actHampersQty" min="0" step="1" value="${esc(hampersVal)}"></div>
        </div>
      </div>
      <div class="actual-box locked-box" style="margin-top:10px;">
-       <button id="btnSaveSouvenirConfirm" onclick="saveSouvenir('${esc(code)}', '${esc(g.name)}', ${souvVal}, ${souvSchoolVal})" style="background:var(--green); margin-top:4px;">Simpan Konfirmasi Penukaran</button>
-       <div class="lock-note">Data penukaran souvenir baru ditulis ke sheet setelah tombol "Simpan Konfirmasi Penukaran" ditekan.</div>
+       <button id="btnSaveSouvenirConfirm" onclick="saveSouvenir('${esc(code)}', '${esc(g.name)}', ${souvVal}, ${hampersVal})" style="background:var(--green); margin-top:4px;">Simpan Konfirmasi Penukaran</button>
+       <div class="lock-note">Data penukaran souvenir &amp; hampers baru ditulis ke sheet setelah tombol "Simpan Konfirmasi Penukaran" ditekan.</div>
      </div>
     `;
    }
@@ -982,7 +1198,7 @@ function processCode(rawCode, overrideData = null){
   d += '<p><b>Waktu server:</b> ' + esc(res.timestamp || '') + '</p>';
   const displayMsg = isAlreadyCheckedIn
    ? (msgText || statusText || 'Sudah check-in sebelumnya')
-   : (isAlreadyRedeemed ? (msgText || statusText || 'Souvenir sudah ditukar sebelumnya') : msgText);
+   : (isAlreadyRedeemed ? (msgText || statusText || 'Souvenir & Hampers sudah ditukar sebelumnya') : msgText);
   if(displayMsg) d += '<p>' + esc(displayMsg) + '</p>';
 
   if(!pendingConfirmRequired){
@@ -998,6 +1214,9 @@ function processCode(rawCode, overrideData = null){
   document.getElementById('manualCode').value = '';
   busy = pendingConfirmRequired;
   lastScanAt = Date.now();
+  if(!res.stats){
+   refreshLiveStats(false);
+  }
  }).catch(err => {
   showResult(
    'bad',
@@ -1037,19 +1256,19 @@ function saveCheckin(code){
  processCode(code, { adults, children, nannies, angpao, hadiah, catatanGift, isUpdate: true });
 }
 
-function saveSouvenir(code, defaultName = '', defaultSouv = 0, defaultSouvSchool = 0){
+function saveSouvenir(code, defaultName = '', defaultSouv = 0, defaultHampers = 0){
  const btn = document.getElementById('btnSaveSouvenirConfirm');
  if(btn) btn.disabled = true;
  const chk = document.getElementById('chkSouvSesuai');
  const isSesuai = chk ? chk.checked : true;
  const penukarEl = document.getElementById('actPenukar');
  const souvEl = document.getElementById('actSouvQty');
- const schoolEl = document.getElementById('actSouvSchoolQty');
+ const hampersEl = document.getElementById('actHampersQty');
  const penukar = isSesuai ? defaultName : (penukarEl ? penukarEl.value.trim() : defaultName);
  const qtySouvenir = isSesuai ? defaultSouv : (souvEl ? toNonNegNumber(souvEl.value, defaultSouv) : defaultSouv);
- const qtySouvenirSchool = isSesuai ? defaultSouvSchool : (schoolEl ? toNonNegNumber(schoolEl.value, defaultSouvSchool) : defaultSouvSchool);
+ const qtyHampers = isSesuai ? defaultHampers : (hampersEl ? toNonNegNumber(hampersEl.value, defaultHampers) : defaultHampers);
  busy = false;
- processCode(code, { penukar, qtySouvenir, qtySouvenirSchool, isUpdate: true });
+ processCode(code, { penukar, qtySouvenir, qtyHampers, isUpdate: true });
 }
 
 function onScanSuccess(decoded){
@@ -1152,10 +1371,11 @@ function checkApiConnection(){
  statusEl.textContent = 'Menghubungkan…';
  statusEl.style.color = '#64748b';
 
- callAppsScript({}).then(res => {
+ callAppsScript({ action: 'stats' }).then(res => {
   if(res && res.ok){
    statusEl.textContent = 'Terhubung (' + (res.status || 'OK') + ')';
    statusEl.style.color = '#16834a';
+   if(res.stats) renderLiveStatsWidget(res.stats);
   } else {
    statusEl.textContent = 'Respons tidak sesuai';
    statusEl.style.color = '#b42318';
@@ -1169,6 +1389,7 @@ function checkApiConnection(){
 window.addEventListener('load', () => {
  document.getElementById('mode').value = params.get('mode') === 'souvenir' ? 'souvenir' : 'checkin';
  changeMode();
+ loadCachedStatsWidget();
  bindNumberSanitizers();
  initApiBridge();
  setTimeout(checkApiConnection, 400);

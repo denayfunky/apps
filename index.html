@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Guest Management Daniswara 1st & Mahendra 8th Birthday</title>
+<title>Guest Management</title>
 <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <style>
 :root{
@@ -381,7 +381,7 @@ button.secondary{background:#e8eef6;color:var(--navy)}
 <body>
 <header>
 <h1>Grace and Irene</h1>
-<p>Guest Management Daniswara 1st & Mahendra 8th Birthday</p>
+<p>Birthday Louis • Marqen Hotel 28 November 2026</p>
 </header>
 <main>
 <section class="card" id="liveStatsWidget">
@@ -398,6 +398,7 @@ button.secondary{background:#e8eef6;color:var(--navy)}
       <div class="live-stat-main" id="wGuestMain">0 / 0</div>
       <div class="live-stat-sub" id="wGuestPct">0% Hadir</div>
       <div class="live-breakdown">
+        <div class="live-breakdown-row"><span>Undangan</span><b id="wInvSub">0 / 0 (0%)</b></div>
         <div class="live-breakdown-row"><span>Dewasa</span><b id="wAdultSub">0 / 0</b></div>
         <div class="live-breakdown-row"><span>Anak</span><b id="wChildSub">0 / 0</b></div>
         <div class="live-breakdown-row"><span>Suster</span><b id="wNannySub">0 / 0</b></div>
@@ -525,12 +526,15 @@ function renderLiveStatsWidget(stats){
 
  const g = stats.guest || {};
  const r = stats.redemption || {};
+ const inv = g.invitations || {};
  const ad = g.adults || {};
  const ch = g.children || {};
  const na = g.nannies || {};
 
  const gIn = toNonNegNumber(g.checkin, 0);
  const gDb = toNonNegNumber(g.database, 0);
+ const invIn = toNonNegNumber(inv.checkin, 0);
+ const invDb = toNonNegNumber(inv.database, 0);
  const rIn = toNonNegNumber(r.totalRedeemed, 0);
  const rDb = toNonNegNumber(r.totalDatabase, 0);
  const sIn = toNonNegNumber(r.souvenirRedeemed, 0);
@@ -541,6 +545,7 @@ function renderLiveStatsWidget(stats){
 
  document.getElementById('wGuestMain').textContent = formatNum(gIn) + ' / ' + formatNum(gDb);
  document.getElementById('wGuestPct').textContent = formatPct(gIn, gDb) + ' Hadir';
+ document.getElementById('wInvSub').textContent = formatNum(invIn) + ' / ' + formatNum(invDb) + ' (' + formatPct(invIn, invDb) + ')';
  document.getElementById('wAdultSub').textContent = formatNum(ad.checkin) + ' / ' + formatNum(ad.database);
  document.getElementById('wChildSub').textContent = formatNum(ch.checkin) + ' / ' + formatNum(ch.database);
  document.getElementById('wNannySub').textContent = formatNum(na.checkin) + ' / ' + formatNum(na.database);

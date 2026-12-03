@@ -35,7 +35,6 @@ main{max-width:560px;margin:16px auto;padding:0 12px 28px}
   justify-content:space-between;
   gap:8px;
   margin-bottom:10px;
-  flex-wrap:wrap;
 }
 .live-badge{
   display:inline-flex;
@@ -72,29 +71,18 @@ main{max-width:560px;margin:16px auto;padding:0 12px 28px}
   background:#e8eef6;
   color:var(--navy);
 }
-.btn-preview-mini{
-  width:auto;
-  margin:0;
-  padding:5px 9px;
-  font-size:11px;
-  border-radius:7px;
-  background:#fef3c7;
-  color:#92400e;
-  border:1px solid #fcd34d;
-}
 .live-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
-}
-@media (max-width:500px){
-  .live-grid{grid-template-columns:1fr}
 }
 .live-stat-card{
   border-radius:11px;
   padding:11px 12px;
   border:1.5px solid #cbd5e1;
   background:#f8fafc;
+  display:flex;
+  flex-direction:column;
 }
 .live-stat-card.guest-card{
   background:#f0fdf4;
@@ -132,43 +120,26 @@ main{max-width:560px;margin:16px auto;padding:0 12px 28px}
   padding-top:7px;
   border-top:1px dashed rgba(15,23,42,.15);
   font-size:11px;
-  line-height:1.55;
+  line-height:1.5;
   color:#1e293b;
 }
 .live-breakdown-row{
   display:flex;
   justify-content:space-between;
-  align-items:center;
-  gap:6px;
+  align-items:baseline;
+  gap:4px;
 }
-.live-rem-section{
-  margin-top:7px;
+.live-footer-row{
+  margin-top:auto;
   padding-top:7px;
-  border-top:1px dashed rgba(30,58,138,.22);
+  border-top:1px dashed rgba(15,23,42,.15);
   font-size:11px;
-  line-height:1.55;
-}
-.live-rem-souv{
+  line-height:1.5;
+  color:#1e293b;
   display:flex;
   justify-content:space-between;
-  align-items:center;
-  background:rgba(219,234,254,.75);
-  color:#1e3a8a;
-  padding:2px 6px;
-  border-radius:6px;
-  margin-bottom:3px;
-  font-weight:bold;
-}
-.live-rem-hampers{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  background:rgba(254,243,199,.9);
-  color:#92400e;
-  padding:2px 6px;
-  border-radius:6px;
-  margin-bottom:4px;
-  font-weight:bold;
+  align-items:baseline;
+  gap:4px;
 }
 
 label{display:block;font-size:13px;font-weight:bold;margin:10px 0 6px}
@@ -434,7 +405,6 @@ button.secondary{background:#e8eef6;color:var(--navy)}
     <span class="live-badge"><span class="live-dot"></span>LIVE MONITORING</span>
     <div class="live-meta-right">
       <span id="statsUpdatedAt">Memuat…</span>
-      <button type="button" class="btn-preview-mini" id="btnSamplePreview" onclick="toggleSamplePreview()">Preview Data</button>
       <button type="button" class="btn-refresh-mini" onclick="refreshLiveStats(true)">↻ Sync</button>
     </div>
   </div>
@@ -448,14 +418,12 @@ button.secondary{background:#e8eef6;color:var(--navy)}
         <div class="live-breakdown-row"><span>Anak</span><b id="wChildSub">0 / 0</b></div>
         <div class="live-breakdown-row"><span>Suster</span><b id="wNannySub">0 / 0</b></div>
       </div>
-      <div class="live-breakdown" style="margin-top:7px; padding-top:7px;">
-        <div class="live-breakdown-row" style="align-items:baseline;">
-          <span style="font-weight:bold; color:#15803d;">Total Guest</span>
-          <span style="text-align:right;">
-            <b id="wGuestMain" style="font-size:14px; color:#0f172a;">0 / 0</b>
-            <span id="wGuestPct" style="font-size:10px; font-weight:bold; color:#166534; margin-left:4px;">(0%)</span>
-          </span>
-        </div>
+      <div class="live-footer-row">
+        <span style="font-weight:bold; color:#15803d;">Total Guest</span>
+        <span style="text-align:right;">
+          <b id="wGuestMain" style="font-size:13px; color:#0f172a;">0 / 0</b>
+          <span id="wGuestPct" style="font-size:10px; font-weight:bold; color:#166534; margin-left:3px;">(0%)</span>
+        </span>
       </div>
     </div>
     <div class="live-stat-card redemption-card">
@@ -465,11 +433,12 @@ button.secondary{background:#e8eef6;color:var(--navy)}
       <div class="live-breakdown">
         <div class="live-breakdown-row"><span>Souvenir</span><b id="wSouvSub">0 / 0</b></div>
         <div class="live-breakdown-row"><span>Hampers</span><b id="wHampersSub">0 / 0</b></div>
+        <div class="live-breakdown-row"><span>Sisa Souv.</span><b id="wSouvRem">0</b></div>
+        <div class="live-breakdown-row"><span>Sisa Hamp.</span><b id="wHampersRem">0</b></div>
       </div>
-      <div class="live-rem-section">
-        <div class="live-rem-souv"><span>Sisa Souvenir</span><b id="wSouvRem">0 pcs</b></div>
-        <div class="live-rem-hampers"><span>Sisa Hampers</span><b id="wHampersRem">0 pcs</b></div>
-        <div class="live-breakdown-row" style="padding:0 2px;"><span>Transaksi</span><b id="wTrxSub">0 kali</b></div>
+      <div class="live-footer-row">
+        <span>Transaksi</span>
+        <b id="wTrxSub">0 kali</b>
       </div>
     </div>
   </div>
@@ -494,12 +463,12 @@ button.secondary{background:#e8eef6;color:var(--navy)}
 <div id="reader"></div>
 <p class="hint" id="cameraHint">Izinkan akses kamera. Gunakan Chrome dan tautan HTTPS.</p>
 <div class="row">
-<button type="button" onclick="startScanner()">Mulai kamera</button>
-<button type="button" class="secondary" onclick="stopScanner()">Hentikan</button>
+<button onclick="startScanner()">Mulai kamera</button>
+<button class="secondary" onclick="stopScanner()">Hentikan</button>
 </div>
 <label>Input kode secara manual (opsional)</label>
-<input id="manualCode" placeholder="Tempel / ketik ID QR (coba: GI-ABA-2697)" onkeydown="if(event.key==='Enter'){event.preventDefault();manualSubmit();}">
-<button type="button" class="secondary" id="btnManualSubmit" onclick="manualSubmit()">Proses kode manual</button>
+<input id="manualCode" placeholder="Tempel / ketik ID QR" onkeydown="if(event.key==='Enter'){event.preventDefault();manualSubmit();}">
+<button class="secondary" id="btnManualSubmit" onclick="manualSubmit()">Proses kode manual</button>
 </section>
 
 <section id="result"></section>
@@ -521,57 +490,6 @@ const STORAGE_KEYS = {
   operator: 'gni_operator_name_v1'
 };
 
-// Sample dataset for immediate visual & interactive preview when API is unreachable or Preview Data is toggled
-const SAMPLE_STATS = {
-  updatedAt: 'Preview • 16:17 WIB',
-  guest: {
-    invitations: { checkin: 18, database: 45 },
-    adults: { checkin: 28, database: 70 },
-    children: { checkin: 14, database: 30 },
-    nannies: { checkin: 4, database: 10 },
-    checkin: 46,
-    database: 110
-  },
-  redemption: {
-    souvenirRedeemed: 22,
-    souvenirDatabase: 60,
-    hampersRedeemed: 11,
-    hampersDatabase: 35,
-    totalRedeemed: 33,
-    totalDatabase: 95,
-    transactions: 16
-  }
-};
-
-const SAMPLE_GUESTS = {
-  'GI-ABA-2697': {
-    id: 'GI-ABA-2697',
-    invitationNumber: 'INV-027',
-    name: 'Abizard Shaquille Hidayat',
-    phone: '0812-8890-2697',
-    category: 'Family & Friends',
-    tableNo: 'VIP-04',
-    adults: 2,
-    children: 1,
-    nannies: 1,
-    qtySouvenir: 2,
-    qtyHampers: 1
-  },
-  'GI-AGL-1042': {
-    id: 'GI-AGL-1042',
-    invitationNumber: 'INV-012',
-    name: 'Keluarga Abang Agil',
-    phone: '0813-5511-1042',
-    category: 'School Friends',
-    tableNo: 'T-08',
-    adults: 2,
-    children: 2,
-    nannies: 0,
-    qtySouvenir: 1,
-    qtyHampers: 2
-  }
-};
-
 let scanner = null;
 let busy = false;
 let pendingConfirmRequired = false;
@@ -580,35 +498,8 @@ let lastScanAt = 0;
 let cameras = [];
 let bridgeReady = false;
 let activePendingGuest = null;
-let previewModeActive = false;
-let previewState = null;
 const pendingBridgeCalls = new Map();
 const params = new URLSearchParams(location.search);
-
-function cloneSampleState(){
-  return {
-    stats: JSON.parse(JSON.stringify(SAMPLE_STATS)),
-    checkedIn: new Set(),
-    redeemed: new Set(),
-    checkinRecords: {}
-  };
-}
-
-function toggleSamplePreview(){
-  previewModeActive = !previewModeActive;
-  const btn = document.getElementById('btnSamplePreview');
-  if(previewModeActive){
-    previewState = cloneSampleState();
-    if(btn) btn.textContent = 'Mode Live API';
-    renderLiveStatsWidget(previewState.stats);
-    setApiStatus('Preview Lokal Aktif (Data Contoh)', false);
-  } else {
-    previewState = null;
-    if(btn) btn.textContent = 'Preview Data';
-    loadCachedStatsWidget();
-    checkApiConnection();
-  }
-}
 
 function saveOperatorName(){
   try{
@@ -642,17 +533,17 @@ function formatPct(num, den){
   return ((toNonNegNumber(num, 0) / d) * 100).toFixed(1).replace(/\.0$/, '') + '%';
 }
 
-function computeRemaining_(directVal, dbVal, redeemedVal){
-  if(directVal !== undefined && directVal !== null && String(directVal).trim() !== ''){
-    return Math.max(0, toNonNegNumber(directVal, 0));
+function resolveRemaining(explicitRem, redeemed, database){
+  if(explicitRem !== undefined && explicitRem !== null && String(explicitRem).trim() !== ''){
+    return toNonNegNumber(explicitRem, 0);
   }
-  return Math.max(0, toNonNegNumber(dbVal, 0) - toNonNegNumber(redeemedVal, 0));
+  return Math.max(0, toNonNegNumber(database, 0) - toNonNegNumber(redeemed, 0));
 }
 
 function renderLiveStatsWidget(stats){
   if(!stats || typeof stats !== 'object') return;
   try{
-    if(!previewModeActive && window.sessionStorage){
+    if(window.sessionStorage){
       window.sessionStorage.setItem(STORAGE_KEYS.stats, JSON.stringify(stats));
     }
   }catch(e){}
@@ -672,13 +563,11 @@ function renderLiveStatsWidget(stats){
   const rDb = toNonNegNumber(r.totalDatabase, 0);
   const sIn = toNonNegNumber(r.souvenirRedeemed, 0);
   const sDb = toNonNegNumber(r.souvenirDatabase, 0);
+  const sRem = resolveRemaining(r.souvenirRemaining ?? r.remainingSouvenir, sIn, sDb);
   const hIn = toNonNegNumber(r.hampersRedeemed, 0);
   const hDb = toNonNegNumber(r.hampersDatabase, 0);
+  const hRem = resolveRemaining(r.hampersRemaining ?? r.remainingHampers, hIn, hDb);
   const trx = toNonNegNumber(r.transactions, 0);
-
-  // Read remaining Souvenir & Hampers from stats if provided, otherwise calculate Math.max(0, database - redeemed)
-  const sRem = computeRemaining_(r.souvenirRemaining ?? r.remainingSouvenir ?? r.sisaSouvenir, sDb, sIn);
-  const hRem = computeRemaining_(r.hampersRemaining ?? r.remainingHampers ?? r.sisaHampers, hDb, hIn);
 
   document.getElementById('wInvSub').textContent = formatNum(invIn) + ' / ' + formatNum(invDb);
   document.getElementById('wInvPct').textContent = formatPct(invIn, invDb) + ' Hadir';
@@ -692,8 +581,8 @@ function renderLiveStatsWidget(stats){
   document.getElementById('wRedeemPct').textContent = formatPct(rIn, rDb) + ' Ditukar';
   document.getElementById('wSouvSub').textContent = formatNum(sIn) + ' / ' + formatNum(sDb);
   document.getElementById('wHampersSub').textContent = formatNum(hIn) + ' / ' + formatNum(hDb);
-  document.getElementById('wSouvRem').textContent = formatNum(sRem) + ' pcs';
-  document.getElementById('wHampersRem').textContent = formatNum(hRem) + ' pcs';
+  document.getElementById('wSouvRem').textContent = formatNum(sRem);
+  document.getElementById('wHampersRem').textContent = formatNum(hRem);
   document.getElementById('wTrxSub').textContent = formatNum(trx) + ' kali';
 
   if(stats.updatedAt){
@@ -711,10 +600,6 @@ function loadCachedStatsWidget(){
 }
 
 function refreshLiveStats(showFeedback = false){
-  if(previewModeActive && previewState){
-    renderLiveStatsWidget(previewState.stats);
-    return Promise.resolve({ ok: true, stats: previewState.stats });
-  }
   if(!isValidApiUrl(API_URL)) return Promise.resolve(null);
   const updEl = document.getElementById('statsUpdatedAt');
   if(showFeedback && updEl) updEl.textContent = 'Sync…';
@@ -796,165 +681,6 @@ function callViaBridge(payload){
     pendingBridgeCalls.set(reqId, { resolve, reject, timer });
     frame.contentWindow.postMessage({ type: 'GNI_API_REQ', reqId, payload }, '*');
   });
-}
-
-function simulatePreviewApi(payload){
-  if(!previewState) previewState = cloneSampleState();
-  const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-  const upperCode = String(payload.code || '').toUpperCase();
-  const baseGuest = SAMPLE_GUESTS[upperCode] || {
-    id: upperCode,
-    invitationNumber: 'INV-PREVIEW',
-    name: 'Tamu Preview (' + upperCode + ')',
-    phone: '0811-0000-1234',
-    category: 'Regular Guest',
-    tableNo: 'A-12',
-    adults: 2,
-    children: 1,
-    nannies: 0,
-    qtySouvenir: 2,
-    qtyHampers: 1
-  };
-
-  const isUpdate = payload.isUpdate === 'true';
-  const allowOverwrite = payload.allowOverwrite === 'true';
-  const st = previewState.stats;
-
-  if(payload.mode === 'checkin'){
-    if(previewState.checkedIn.has(upperCode) && !isUpdate && !allowOverwrite){
-      const prev = previewState.checkinRecords[upperCode] || {};
-      return Promise.resolve({
-        ok: false,
-        status: 'SUDAH CHECK-IN',
-        message: 'Tamu sudah melakukan check-in sebelumnya (Preview).',
-        timestamp: nowStr,
-        guest: {
-          ...baseGuest,
-          adults: prev.adults ?? baseGuest.adults,
-          children: prev.children ?? baseGuest.children,
-          nannies: prev.nannies ?? baseGuest.nannies,
-          angpao: prev.angpao ?? 0,
-          hadiah: prev.hadiah ?? 0,
-          catatanGift: prev.catatanGift ?? '',
-          checkinTime: prev.time || '15:40:00',
-          checkinOperator: prev.operator || 'Petugas Preview'
-        },
-        stats: st
-      });
-    }
-
-    if(isUpdate){
-      const prev = previewState.checkinRecords[upperCode];
-      const newAd = payload.adults !== undefined ? toNonNegNumber(payload.adults, baseGuest.adults) : (prev ? prev.adults : baseGuest.adults);
-      const newCh = payload.children !== undefined ? toNonNegNumber(payload.children, baseGuest.children) : (prev ? prev.children : baseGuest.children);
-      const newNa = payload.nannies !== undefined ? toNonNegNumber(payload.nannies, baseGuest.nannies) : (prev ? prev.nannies : baseGuest.nannies);
-      const newAngpao = toNonNegNumber(payload.angpao, 0);
-      const newHadiah = toNonNegNumber(payload.hadiah, 0);
-      const newCatatan = String(payload.catatanGift || '');
-
-      if(!prev){
-        st.guest.invitations.checkin += 1;
-        st.guest.adults.checkin += newAd;
-        st.guest.children.checkin += newCh;
-        st.guest.nannies.checkin += newNa;
-      } else {
-        st.guest.adults.checkin += (newAd - prev.adults);
-        st.guest.children.checkin += (newCh - prev.children);
-        st.guest.nannies.checkin += (newNa - prev.nannies);
-      }
-      st.guest.checkin = st.guest.adults.checkin + st.guest.children.checkin + st.guest.nannies.checkin;
-      st.updatedAt = nowStr;
-
-      previewState.checkedIn.add(upperCode);
-      previewState.checkinRecords[upperCode] = {
-        adults: newAd, children: newCh, nannies: newNa,
-        angpao: newAngpao, hadiah: newHadiah, catatanGift: newCatatan,
-        time: nowStr, operator: payload.operator
-      };
-
-      return Promise.resolve({
-        ok: true,
-        status: 'BERHASIL',
-        message: allowOverwrite ? 'Data check-in berhasil diperbarui (Preview).' : 'Konfirmasi kehadiran berhasil disimpan (Preview).',
-        timestamp: nowStr,
-        guest: {
-          ...baseGuest,
-          adults: newAd,
-          children: newCh,
-          nannies: newNa,
-          angpao: newAngpao,
-          hadiah: newHadiah,
-          catatanGift: newCatatan
-        },
-        stats: st
-      });
-    }
-
-    return Promise.resolve({
-      ok: true,
-      status: 'DATA DITEMUKAN',
-      message: 'Silakan periksa rincian tamu lalu tekan Simpan Konfirmasi Kehadiran.',
-      timestamp: nowStr,
-      guest: baseGuest,
-      stats: st
-    });
-  }
-
-  // Souvenir & Hampers mode
-  if(previewState.redeemed.has(upperCode) && !isUpdate){
-    return Promise.resolve({
-      ok: false,
-      status: 'SUDAH DITUKAR',
-      message: 'Souvenir & Hampers untuk ID QR ini sudah ditukar sebelumnya (Preview).',
-      timestamp: nowStr,
-      guest: {
-        ...baseGuest,
-        souvenirTime: '15:50:10',
-        souvenirOperator: payload.operator
-      },
-      stats: st
-    });
-  }
-
-  if(isUpdate){
-    const sQty = toNonNegNumber(payload.qtySouvenir, baseGuest.qtySouvenir);
-    const hQty = toNonNegNumber(payload.qtyHampers, baseGuest.qtyHampers);
-    previewState.redeemed.add(upperCode);
-    st.redemption.souvenirRedeemed += sQty;
-    st.redemption.hampersRedeemed += hQty;
-    st.redemption.totalRedeemed = st.redemption.souvenirRedeemed + st.redemption.hampersRedeemed;
-    st.redemption.transactions += 1;
-    st.updatedAt = nowStr;
-
-    return Promise.resolve({
-      ok: true,
-      status: 'BERHASIL',
-      message: 'Penukaran Souvenir (' + sQty + ' pcs) & Hampers (' + hQty + ' pcs) oleh ' + (payload.penukar || baseGuest.name) + ' berhasil disimpan (Preview).',
-      timestamp: nowStr,
-      guest: {
-        ...baseGuest,
-        qtySouvenir: sQty,
-        qtyHampers: hQty
-      },
-      stats: st
-    });
-  }
-
-  return Promise.resolve({
-    ok: true,
-    status: 'DATA DITEMUKAN',
-    message: 'Silakan konfirmasi pengambilan Souvenir & Hampers.',
-    timestamp: nowStr,
-    guest: baseGuest,
-    stats: st
-  });
-}
-
-function setApiStatus(text, isError = false){
-  const el = document.getElementById('apiStatus');
-  if(!el) return;
-  el.textContent = text;
-  el.style.color = isError ? '#b42318' : '#16834a';
 }
 
 function currentMode(){
@@ -1090,10 +816,6 @@ function runJsonpFallback(payload, resolve, reject, lastErr){
 }
 
 function callAppsScript(payload){
-  if(previewModeActive){
-    return simulatePreviewApi(payload);
-  }
-
   return new Promise((resolve, reject) => {
     if(!isValidApiUrl(API_URL)){
       reject(new Error('API_URL belum diatur ke URL Web App Google Apps Script (/exec) yang valid.'));
@@ -1219,7 +941,7 @@ function processCode(rawCode, overrideData = null){
       'bad',
       'Isi nama resepsionis',
       '<p>Masukkan nama resepsionis terlebih dahulu, lalu klik tombol di bawah untuk melanjutkan scan.</p>' +
-      '<button type="button" onclick="resumeScanner()" style="background:var(--navy); margin-top:12px;">Lanjutkan Scan</button>'
+      '<button onclick="resumeScanner()" style="background:var(--navy); margin-top:12px;">Lanjutkan Scan</button>'
     );
     return;
   }
@@ -1685,27 +1407,27 @@ function manualSubmit(){
 }
 
 function checkApiConnection(){
-  if(previewModeActive && previewState){
-    renderLiveStatsWidget(previewState.stats);
-    setApiStatus('Preview Lokal Aktif (Data Contoh)', false);
-    return;
-  }
+  const statusEl = document.getElementById('apiStatus');
   if(!isValidApiUrl(API_URL)){
-    setApiStatus('Belum dikonfigurasi (isi API_URL)', true);
+    statusEl.textContent = 'Belum dikonfigurasi (isi API_URL)';
+    statusEl.style.color = '#b42318';
     return;
   }
-  setApiStatus('Menghubungkan…', false);
-  document.getElementById('apiStatus').style.color = '#64748b';
+  statusEl.textContent = 'Menghubungkan…';
+  statusEl.style.color = '#64748b';
 
   callAppsScript({ action: 'stats' }).then(res => {
     if(res && res.ok){
-      setApiStatus('Terhubung (' + (res.status || 'OK') + ')', false);
+      statusEl.textContent = 'Terhubung (' + (res.status || 'OK') + ')';
+      statusEl.style.color = '#16834a';
       if(res.stats) renderLiveStatsWidget(res.stats);
     } else {
-      setApiStatus(res && res.message ? ('Gagal: ' + res.message) : 'Respons tidak sesuai', true);
+      statusEl.textContent = res && res.message ? ('Gagal: ' + res.message) : 'Respons tidak sesuai';
+      statusEl.style.color = '#b42318';
     }
   }).catch(err => {
-    setApiStatus('Gagal terhubung: ' + (err && err.message ? err.message : 'Error'), true);
+    statusEl.textContent = 'Gagal terhubung: ' + (err && err.message ? err.message : 'Error');
+    statusEl.style.color = '#b42318';
   });
 }
 
@@ -1731,4 +1453,3 @@ window.addEventListener('load', () => {
 </script>
 </body>
 </html>
-```

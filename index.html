@@ -1190,7 +1190,6 @@ function processCode(rawCode, overrideData = null){
     busy = false;
     lastScanAt = Date.now();
     if(isUpdate){
-      // Pertahankan form konfirmasi agar petugas bisa langsung klik Simpan ulang tanpa scan ulang
       const errBanner = document.getElementById('saveRetryNotice');
       if(errBanner) errBanner.remove();
       const resBox = document.getElementById('result');
@@ -1372,7 +1371,7 @@ function checkApiConnection(){
       statusEl.style.color = '#16834a';
       if(res.stats) renderLiveStatsWidget(res.stats);
     } else {
-      statusEl.textContent = 'Respons tidak sesuai';
+      statusEl.textContent = res && res.message ? ('Gagal: ' + res.message) : 'Respons tidak sesuai';
       statusEl.style.color = '#b42318';
     }
   }).catch(err => {
